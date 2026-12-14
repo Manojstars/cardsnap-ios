@@ -28,9 +28,7 @@ jobs:
           echo "SIM_NAME=$SIM" >> "$GITHUB_ENV"
 
       - name: Generate app icon
-        run: |
-          python3 -m pip install --quiet pillow
-          python3 tools/make_icon.py
+        run: python3 tools/make_icon.py
 
       - name: Install XcodeGen (pinned)
         run: brew install xcodegen
