@@ -93,7 +93,18 @@ enum CardParser {
             let line = String(rawLine).trimmingCharacters(in: .whitespaces)
             let upper = line.uppercased()
             let value = line.split(separator: ":", maxSplits: 1).last.map(String.init) ?? ""
-            if upper.hasPrefix("FN") { card.firstName = value }
+            if upper.hasPrefix("FN") {
+                // Structured N wins; FN only fills gaps, split into first/last.
+                if card.firstName.isEmpty {
+                    let words = value.split(separator: " ").map(String.init)
+                    if words.count >= 2 {
+                        card.firstName = words.dropLast().joined(separator: " ")
+                        if card.lastName.isEmpty { card.lastName = words.last ?? "" }
+                    } else {
+                        card.firstName = value
+                    }
+                }
+            }
             else if upper.hasPrefix("N;") || upper.hasPrefix("N:") {
                 let parts = value.split(separator: ";").map(String.init)
                 if parts.count >= 2 { card.lastName = parts[0]; card.firstName = parts[1] }
