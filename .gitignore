@@ -1,0 +1,15 @@
+# Xcode
+*.xcuserstate
+xcuserdata/
+DerivedData/
+*.xcworkspace
+# XcodeGen output (regenerated in CI from project.yml)
+CardSnap.xcodeproj/
+# Secrets / signing — never commit
+*.p12
+*.mobileprovision
+*.cer
+.env
+
+# Generated app icon (tools/make_icon.py)
+CardSnap/Assets.xcassets/AppIcon.appiconset/icon-1024.png
